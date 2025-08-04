@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>IP Hack Portal</title>
+  <style>
+    body {
+      background-color: black;
+      color: #00FF00;
+      font-family: 'Courier New', Courier, monospace;
+      padding: 20px;
+      overflow: hidden;
+    }
+    #terminal {
+      white-space: pre-wrap;
+      font-size: 1.1em;
+      animation: flicker 1s infinite alternate;
+    }
+    #finalMsg {
+      display: none;
+      font-size: 2.5em;
+      color: red;
+      text-align: center;
+      margin-top: 40px;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+    @keyframes flicker {
+      0% { opacity: 1; }
+      100% { opacity: 0.9; }
+    }
+    .glow {
+      text-shadow: 0 0 10px lime, 0 0 20px lime;
+    }
+  </style>
+</head>
+<body>
+  <h1 class="glow">🔍 IP Grabbing Protocol Initiated...</h1>
+  <div id="terminal">
+> Launching mainframe sequence...
+> Syncing with NASA satellites...
+> IP Address Located: 420.69.420.69
+> MAC Address: 00:1B:44:11:3A:B7
+> Extracting TikTok data...
+> Decrypting Snap memories...
+> Found embarrassing photo from 2016... 😳
+> Submitting data to Intergalactic Intelligence Agency (IIA)...
+> Contacting Elon Musk...
+> Sending drone to current GPS location...
+> Confirmed target wears socks with sandals.
+> Threat level: CRINGE MAX 💀
+> Danilo detected...
+> Confirmed: Danilo is balding 👴🧑‍🦲
+> Installing "Among Us" on smart fridge...
+> Initiating Rickroll.exe...
+  </div>
+
+  <h2 id="finalMsg">LOL. YOU JUST GOT RICKROLLED 🤣🎵 Never gonna give you up...</h2>
+
+  <audio id="sfx" src="https://www.myinstants.com/media/sounds/windows-xp-error.mp3" preload="auto"></audio>
+
+  <script>
+    const terminal = document.getElementById("terminal");
+    const lines = terminal.innerText.split("\n");
+    terminal.innerText = "";
+    let i = 0;
+
+    function typeLine() {
+      if (i < lines.length) {
+        terminal.innerText += lines[i] + "\n";
+        i++;
+        setTimeout(typeLine, 700);
+      } else {
+        document.getElementById("finalMsg").style.display = "block";
+        document.getElementById("sfx").play();
+      }
+    }
+
+    window.onload = () => {
+      typeLine();
+    };
+  </script>
+</body>
+</html>
